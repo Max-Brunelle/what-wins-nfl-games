@@ -1,0 +1,10 @@
+variable,label,coef,std_err,ci_low,ci_high,p_value,odds_ratio
+const,Intercept (home field),0.8321,0.1267,0.5838,1.0804,0.0,2.2981
+epa_dropback_diff,EPA per dropback,3.7749,0.3477,3.0935,4.4564,0.0,43.5952
+epa_rush_diff,EPA per rush,1.4306,0.1816,1.0746,1.7865,0.0,4.181
+turnovers_diff,Turnovers,-0.9686,0.1549,-1.2722,-0.665,0.0,0.3796
+penalty_yards_diff,Penalty yards,-0.6157,0.1184,-0.8477,-0.3836,0.0,0.5403
+success_rate_diff,Success rate,0.5639,0.175,0.2208,0.907,0.0013,1.7575
+third_down_rate_diff,Third-down rate,0.4375,0.1455,0.1524,0.7226,0.0026,1.5488
+explosive_rate_diff,Explosive play rate,0.2417,0.1379,-0.0286,0.5121,0.0797,1.2734
+sack_rate_diff,Sack rate,-0.0564,0.1316,-0.3142,0.2015,0.6683,0.9452

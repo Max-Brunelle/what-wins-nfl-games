@@ -1,0 +1,15 @@
+# Raw nflverse files (~90 MB): re-download with `python scripts/download_data.py`
+data/raw/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

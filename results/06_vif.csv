@@ -1,0 +1,9 @@
+variable,label,vif
+epa_dropback_diff,EPA per dropback,3.67
+success_rate_diff,Success rate,2.17
+epa_rush_diff,EPA per rush,1.76
+turnovers_diff,Turnovers,1.68
+third_down_rate_diff,Third-down rate,1.56
+explosive_rate_diff,Explosive play rate,1.52
+sack_rate_diff,Sack rate,1.25
+penalty_yards_diff,Penalty yards,1.01

@@ -1,0 +1,9 @@
+variable,label,r_with_win,logit_coef
+epa_dropback_diff,EPA per dropback,0.69,3.05
+turnovers_diff,Turnovers,-0.47,-0.89
+epa_rush_diff,EPA per rush,0.3,0.73
+penalty_yards_diff,Penalty yards,-0.08,-0.6
+success_rate_diff,Success rate,0.5,0.59
+third_down_rate_diff,Third-down rate,0.42,0.44
+explosive_rate_diff,Explosive play rate,0.41,0.3
+sack_rate_diff,Sack rate,-0.32,-0.25

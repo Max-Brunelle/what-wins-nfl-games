@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Wins NFL Games?</title>
+<meta name="description" content="Which in-game factors decide NFL games? A logistic regression on every regular-season game from 2022 to 2025, using nflverse play-by-play data.">
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<style>
+  :root {
+    --ink: #1a1d21;
+    --muted: #5b6470;
+    --rule: #dde1e6;
+    --accent: #1f5fa8;
+    --bg: #fbfbfa;
+    --panel: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  }
+  header, main, footer { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  header { padding-top: 56px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .kicker {
+    font: 600 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
+  }
+  h1 { font-size: 42px; line-height: 1.15; margin: 0 0 14px; font-weight: 700; }
+  .lede { font-size: 20px; color: #333a42; margin: 0 0 18px; max-width: 720px; }
+  .byline { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); margin: 0; }
+  h2 {
+    font: 700 24px/1.3 Georgia, serif; margin: 48px 0 12px;
+    padding-top: 8px; border-top: 2px solid var(--ink); display: inline-block;
+  }
+  p { margin: 0 0 14px; max-width: 720px; }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--rule); border: 1px solid var(--rule); margin: 28px 0 8px;
+  }
+  .stat { background: var(--panel); padding: 16px 18px; }
+  .stat b { display: block; font: 700 28px/1.1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--accent); }
+  .stat span { font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+  ol.findings { padding-left: 22px; max-width: 720px; }
+  ol.findings li { margin-bottom: 10px; }
+  figure {
+    margin: 22px 0 8px; background: var(--panel); border: 1px solid var(--rule);
+    padding: 18px; overflow-x: auto;
+  }
+  figcaption { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); margin-top: 10px; max-width: 760px; }
+  .chart { min-height: 120px; }
+  .loading { font: 14px system-ui, sans-serif; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; max-width: 720px; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 8px 0 16px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #eef0f3; padding: 1px 5px; border-radius: 3px; }
+  a { color: var(--accent); }
+  footer { margin-top: 56px; padding-top: 20px; padding-bottom: 48px; border-top: 1px solid var(--rule); font: 14px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+  .stats { max-width: 880px; }
+  @media (max-width: 700px) {
+    h1 { font-size: 32px; }
+    figure::before {
+      content: "Swipe sideways to see the full chart";
+      display: block; font: 12px system-ui, sans-serif; color: var(--muted); margin-bottom: 8px;
+    }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="kicker">NFL analytics &middot; 2022&ndash;2025 regular seasons</p>
+  <h1>What Wins NFL Games?</h1>
+  <p class="lede">Passing efficiency decides more NFL games than anything else we measured. Rushing, turnovers and penalties matter too, but less, and the common belief that running the ball wins games is mostly a side effect of teams protecting a lead.</p>
+  <p class="byline">Brett Beliech, Austin Clark, Dillon Causey, Max Brunelle, Nathan Burnette &middot; University of Central Florida, Fall 2026</p>
+</header>
+
+<main>
+  <div class="stats">
+    <div class="stat"><b>1,084</b><span>regular-season games, all 32 teams</span></div>
+    <div class="stat"><b>8</b><span>in-game differentials in the model</span></div>
+    <div class="stat"><b>90%</b><span>of games called correctly on held-out data</span></div>
+    <div class="stat"><b>#1</b><span>passing EPA is the top factor in all four seasons</span></div>
+  </div>
+
+  <h2>The question</h2>
+  <p>Our proposal originally compared season averages for a few teams. Feedback pointed out that this would mostly show that good teams are good at everything, and that points scored and allowed simply define the result. We changed the design to answer a sharper question: <em>within a single game, which advantages over the opponent decide who wins, once the other advantages are held fixed?</em></p>
+
+  <h2>Key findings</h2>
+  <ol class="findings">
+    <li><strong>Passing efficiency dominates.</strong> A one-standard-deviation edge in EPA per dropback raises the log-odds of winning by 3.8, more than twice any other factor.</li>
+    <li><strong>Rushing efficiency, turnovers and penalties also matter independently.</strong> Each stays significant with all other factors controlled.</li>
+    <li><strong>Sacks and explosive plays add little on their own.</strong> Their effects mostly run through passing EPA already (sack rate p = 0.67, explosive play rate p = 0.08).</li>
+    <li><strong>"Run to win" is mostly an illusion.</strong> Across all plays, passing more correlates with losing (r = &minus;0.56). In close-game situations only, the link disappears (r = &minus;0.01): teams with a lead run to use up the clock.</li>
+    <li><strong>Home field is worth about +0.83 in log-odds</strong> when both teams perform equally.</li>
+  </ol>
+
+  <h2>What drives wins, controlling for everything else</h2>
+  <figure>
+    <div id="coefficients" class="chart"><span class="loading">Loading chart&hellip;</span></div>
+    <figcaption>Standardized logistic regression coefficients with 95% confidence intervals (one row per game, home team&rsquo;s view, n = 1,084). Each dot is the change in log-odds of winning for a one-standard-deviation advantage over the opponent. Hover for odds ratios and p-values.</figcaption>
+  </figure>
+
+  <h2>Passing efficiency and turnovers</h2>
+  <figure>
+    <div id="passing_vs_turnovers" class="chart"><span class="loading">Loading chart&hellip;</span></div>
+    <figcaption>Every team-game from 2022 to 2025. Move the slider to set a passing-edge cutoff; the bar shows how often teams at or above it won. Each game appears twice, once from each team&rsquo;s side.</figcaption>
+  </figure>
+
+  <h2>The game-script illusion</h2>
+  <figure>
+    <div id="game_script" class="chart"><span class="loading">Loading chart&hellip;</span></div>
+    <figcaption>Left: pass-rate edge on all plays against final margin. Right: the same using only neutral plays (win probability 20&ndash;80%, more than two minutes left in the half). The slider drops games where either team had few neutral plays.</figcaption>
+  </figure>
+
+  <h2>Team explorer</h2>
+  <figure>
+    <div id="team_explorer" class="chart"><span class="loading">Loading chart&hellip;</span></div>
+    <figcaption>Each team&rsquo;s average edge over its opponents against its win rate. Switch the metric or season, or pick a team to highlight.</figcaption>
+  </figure>
+
+  <h2>Data and method</h2>
+  <p>All data comes from the public <a href="https://github.com/nflverse/nflverse-data">nflverse</a> releases: play-by-play files for 2022&ndash;2025 and the schedules file for results. We kept regular-season games only, dropped ties and the canceled 2022 BUF&ndash;CIN game, and used only pass and run plays with a valid EPA value.</p>
+  <p>For each team in each game we computed eight statistics, then subtracted the opponent&rsquo;s value in the same game:</p>
+  <table>
+    <thead><tr><th>Variable</th><th>Definition</th><th class="num">r with win</th></tr></thead>
+    <tbody>
+      <tr><td>EPA per dropback</td><td>Mean expected points added on QB dropbacks</td><td class="num">0.68</td></tr>
+      <tr><td>Success rate</td><td>Share of plays with positive EPA</td><td class="num">0.52</td></tr>
+      <tr><td>Turnovers</td><td>Interceptions + fumbles lost</td><td class="num">&minus;0.49</td></tr>
+      <tr><td>Third-down rate</td><td>Third downs converted / attempted</td><td class="num">0.43</td></tr>
+      <tr><td>Explosive play rate</td><td>Passes of 20+ yards or runs of 10+ yards per play</td><td class="num">0.41</td></tr>
+      <tr><td>EPA per rush</td><td>Mean EPA on designed runs</td><td class="num">0.31</td></tr>
+      <tr><td>Sack rate</td><td>Sacks per dropback</td><td class="num">&minus;0.29</td></tr>
+      <tr><td>Penalty yards</td><td>Penalty yards charged to the team</td><td class="num">&minus;0.08</td></tr>
+    </tbody>
+  </table>
+  <p>Points scored and allowed are never used as predictors, because they define the outcome. The model is a logistic regression on standardized differentials with one row per game; accuracy is estimated with 5-fold cross-validation.</p>
+
+  <h2>Limitations</h2>
+  <p>EPA per dropback already accounts for sacks and interceptions, so the model partly double-counts them; all variance inflation factors are below 4, so the estimates remain stable. The model explains games after they are played. Predicting future games from earlier-week statistics is a separate and harder question.</p>
+</main>
+
+<footer>
+  <p>Code, notebooks and the cleaned dataset: <a href="https://github.com/Max-Brunelle/what-wins-nfl-games">github.com/Max-Brunelle/what-wins-nfl-games</a>. Data: <a href="https://github.com/nflverse/nflverse-data">nflverse-data</a>.</p>
+  <p>Parts of the data pipeline and analysis code were written with help from Claude (Anthropic). All data is real nflverse data; the team made the design choices and verified the results.</p>
+</footer>
+
+<script>
+  const opts = { actions: false, renderer: "svg" };
+  for (const id of ["coefficients", "passing_vs_turnovers", "game_script", "team_explorer"]) {
+    vegaEmbed("#" + id, "charts/" + id + ".json", opts).catch(err => {
+      document.getElementById(id).textContent = "This chart could not be loaded.";
+      console.error(id, err);
+    });
+  }
+</script>
+</body>
+</html>

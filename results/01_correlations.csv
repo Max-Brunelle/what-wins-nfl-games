@@ -1,0 +1,12 @@
+variable,label,all_seasons,2022,2023,2024,2025
+epa_dropback_diff,EPA per dropback,0.677,0.658,0.704,0.686,0.664
+turnovers_diff,Turnovers,-0.494,-0.483,-0.5,-0.469,-0.522
+epa_rush_diff,EPA per rush,0.31,0.293,0.305,0.3,0.341
+penalty_yards_diff,Penalty yards,-0.077,-0.169,0.015,-0.082,-0.077
+success_rate_diff,Success rate,0.52,0.524,0.536,0.497,0.526
+third_down_rate_diff,Third-down rate,0.43,0.486,0.43,0.422,0.381
+explosive_rate_diff,Explosive play rate,0.406,0.338,0.444,0.412,0.425
+sack_rate_diff,Sack rate,-0.293,-0.266,-0.355,-0.321,-0.227
+pass_rate_diff,Pass rate (all plays),-0.574,-0.497,-0.587,-0.629,-0.586
+pass_rate_neutral_diff,Pass rate (neutral plays),-0.013,0.071,-0.018,-0.089,-0.006
+epa_rush_neutral_diff,EPA per rush (neutral plays),0.382,0.356,0.414,0.357,0.408
