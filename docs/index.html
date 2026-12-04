@@ -62,6 +62,13 @@
   a { color: var(--accent); }
   footer { margin-top: 56px; padding-top: 20px; padding-bottom: 48px; border-top: 1px solid var(--rule); font: 14px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
   .stats { max-width: 880px; }
+  nav.pages { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; margin-top: 14px; }
+  nav.pages a { margin-right: 18px; font-weight: 600; }
+  .explore { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0 8px; }
+  .explore a { display: block; background: var(--panel); border: 1px solid var(--rule); padding: 18px 20px; text-decoration: none; color: var(--ink); }
+  .explore a:hover { border-color: var(--accent); }
+  .explore b { display: block; font: 700 19px/1.3 Georgia, serif; color: var(--accent); margin-bottom: 4px; }
+  .explore span { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #333a42; }
   @media (max-width: 700px) {
     h1 { font-size: 32px; }
     figure::before {
@@ -79,6 +86,7 @@
   <h1>What Wins NFL Games?</h1>
   <p class="lede">Passing efficiency decides more NFL games than anything else we measured. Rushing, turnovers and penalties matter too, but less, and the common belief that running the ball wins games is mostly a side effect of teams protecting a lead.</p>
   <p class="byline">Brett Beliech, Austin Clark, Dillon Causey, Max Brunelle, Nathan Burnette &middot; University of Central Florida, Fall 2026</p>
+  <nav class="pages"><a href="dashboard.html">Linked dashboard &rarr;</a><a href="story.html">The 2025 Patriots story &rarr;</a></nav>
 </header>
 
 <main>
@@ -124,6 +132,12 @@
     <div id="team_explorer" class="chart"><span class="loading">Loading chart&hellip;</span></div>
     <figcaption>Each team&rsquo;s average edge over its opponents against its win rate. Switch the metric or season, or pick a team to highlight.</figcaption>
   </figure>
+
+  <h2>Explore further</h2>
+  <div class="explore">
+    <a href="dashboard.html"><b>Linked dashboard</b><span>Filter by season, highlight any team, and drag a box over games to see how they turned out.</span></a>
+    <a href="story.html"><b>From 4-13 to 14-3: the 2025 Patriots</b><span>A scrolling story that follows one team from the bottom of the league to the top, and checks why.</span></a>
+  </div>
 
   <h2>Data and method</h2>
   <p>All data comes from the public <a href="https://github.com/nflverse/nflverse-data">nflverse</a> releases: play-by-play files for 2022&ndash;2025 and the schedules file for results. We kept regular-season games only, dropped ties and the canceled 2022 BUF&ndash;CIN game, and used only pass and run plays with a valid EPA value.</p>

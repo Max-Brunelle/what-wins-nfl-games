@@ -1,0 +1,27 @@
+/* Shared styles for dashboard.html and story.html (matches index.html) */
+:root {
+  --ink: #1a1d21;
+  --muted: #5b6470;
+  --rule: #dde1e6;
+  --accent: #1f5fa8;
+  --win: #1f5fa8;
+  --loss: #d9622b;
+  --bg: #fbfbfa;
+  --panel: #ffffff;
+  --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+header.page { padding: 40px 0 20px; border-bottom: 1px solid var(--rule); }
+.kicker { font: 600 13px/1.4 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+h1 { font-size: 36px; line-height: 1.15; margin: 0 0 10px; }
+.lede { font-size: 19px; color: #333a42; margin: 0; max-width: 760px; }
+nav.pages { font: 14px var(--ui); margin-top: 14px; }
+nav.pages a { color: var(--accent); margin-right: 16px; }
+a { color: var(--accent); }
+.note { font: 14px/1.5 var(--ui); color: var(--muted); }
+code { font: 14px ui-monospace, Menlo, Consolas, monospace; background: #eef0f3; padding: 1px 5px; border-radius: 3px; }

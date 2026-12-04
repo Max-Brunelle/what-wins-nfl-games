@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From 4-13 to 14-3</title>
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.min.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Sticky graphic, side by side (Lecture 24 pattern): text steps scroll, the chart stays put */
+  :root { --ne: #c60c30; }
+  #scrolly { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 40px; position: relative; padding: 24px 0 40px; }
+  #scrolly .steps { padding: 30vh 0 45vh; }
+  .step {
+    margin: 0 0 55vh; padding: 18px 20px; background: var(--panel);
+    border: 1px solid var(--rule); border-left: 4px solid var(--rule);
+    opacity: .45; transition: opacity .3s, border-color .3s;
+  }
+  .step:last-child { margin-bottom: 0; }
+  .step.is-active { opacity: 1; border-left-color: var(--ne); }
+  .step h3 { font: 700 19px/1.3 Georgia, serif; margin: 0 0 8px; }
+  .step p { margin: 0 0 8px; font-size: 16px; }
+  .step p:last-child { margin-bottom: 0; }
+  .stat { font-weight: 700; color: var(--ne); font-family: var(--ui); white-space: nowrap; }
+  .figure {
+    position: sticky; top: 8vh; height: 84vh;
+    background: var(--panel); border: 1px solid var(--rule); padding: 14px 16px;
+    display: flex; flex-direction: column;
+  }
+  .figure .label { font: 600 13px/1.4 var(--ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  #chart { flex: 1; min-height: 0; width: 100%; }
+  .outro { border-top: 1px solid var(--rule); padding: 28px 0 60px; max-width: 760px; }
+  @media (max-width: 860px) {
+    #scrolly { display: flex; flex-direction: column; gap: 0; padding-top: 0; }
+    .figure { order: -1; top: 0; height: 50vh; z-index: 2; margin: 0 -24px; border-left: 0; border-right: 0; }
+    #scrolly .steps { position: relative; z-index: 1; padding: 30vh 0 50vh; }
+    .step { opacity: .55; margin-bottom: 60vh; }
+    .step.is-active { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <p class="kicker">What Wins NFL Games? &middot; 2022&ndash;2025</p>
+    <h1>From 4-13 to 14-3: the 2025 Patriots</h1>
+    <p class="lede">Our model says passing efficiency decides NFL games more than anything else. One team shows what that looks like in a single offseason.</p>
+    <nav class="pages"><a href="index.html">&larr; Main findings</a><a href="dashboard.html">Linked dashboard &rarr;</a></nav>
+  </header>
+
+  <section id="scrolly">
+    <div class="steps">
+      <div class="step">
+        <h3>The league-wide pattern</h3>
+        <p>Each dot is one team in one season: all <span class="stat" data-stat="team_seasons"></span> team-seasons from 2022 to 2025.</p>
+        <p>Teams that out-pass their opponents on a per-play basis win more. Passing edge and win percentage correlate at <span class="stat" data-stat="r_pass_edge" data-r></span>.</p>
+      </div>
+      <div class="step">
+        <h3>New England at the bottom</h3>
+        <p>The Patriots went <span class="stat" data-stat="ne_2023_record"></span> in 2023 and <span class="stat" data-stat="ne_2024_record"></span> in 2024.</p>
+        <p>Their passing edge ranked <span class="stat" data-stat="ne_2023_pass_rank"></span> and <span class="stat" data-stat="ne_2024_pass_rank"></span> in the league. Drake Maye started 10 games as a rookie in 2024.</p>
+      </div>
+      <div class="step">
+        <h3>The 2025 jump</h3>
+        <p>In 2025 they went <span class="stat" data-stat="ne_2025_record"></span>, with the league's <span class="stat" data-stat="ne_2025_pass_rank"></span> passing edge.</p>
+        <p>The offseason brought a new head coach (Mike Vrabel, replacing Jerod Mayo), a new offensive coordinator (Josh McDaniels, replacing Alex Van Pelt), and Maye's second season as the starter.</p>
+      </div>
+      <div class="step">
+        <h3>Turnovers improved too</h3>
+        <p>Turnover margin is the model's other big factor. New England ranked <span class="stat" data-stat="ne_2023_to_rank"></span> and <span class="stat" data-stat="ne_2024_to_rank"></span> in 2023 and 2024, giving the ball away more often than their opponents.</p>
+        <p>In 2025 they ranked <span class="stat" data-stat="ne_2025_to_rank"></span>. Both factors moved the right way, but passing moved furthest: from <span class="stat" data-stat="ne_2024_pass_rank"></span> to <span class="stat" data-stat="ne_2025_pass_rank"></span>.</p>
+      </div>
+      <div class="step">
+        <h3>Not garbage time</h3>
+        <p>Could the passing numbers come from easy yards against soft defenses with the game already decided? Counting only close-game plays (win probability 20&ndash;80%, more than two minutes left in the half), New England's offense ranked <span class="stat" data-stat="ne_2024_neutral_rank"></span> in 2024 and <span class="stat" data-stat="ne_2025_neutral_rank"></span> in 2025.</p>
+        <p>Maye's own EPA per dropback in close games went from <span class="stat" data-stat="maye_2024_neutral_epa" data-signed></span> to <span class="stat" data-stat="maye_2025_neutral_epa" data-signed></span>.</p>
+      </div>
+      <div class="step">
+        <h3>What we can and can't say</h3>
+        <p>The Patriots' turnaround matches what the model predicts: the biggest change was in passing efficiency, the factor that matters most league-wide.</p>
+        <p>What one team can't show is why. The coaching change, Maye's development, new players and an improved pass defense all happened at once, so the data is consistent with the coaching story but doesn't prove it.</p>
+      </div>
+    </div>
+
+    <div class="figure" aria-live="polite">
+      <div class="label" id="figlabel"></div>
+      <div id="chart"></div>
+    </div>
+  </section>
+
+  <div class="outro">
+    <p>Explore every team yourself in the <a href="dashboard.html">linked dashboard</a>.</p>
+    <p class="note">Passing edge: average EPA per dropback minus the opponent's, per game. Turnover advantage: opponent turnovers minus team turnovers, per game. Close-game efficiency is offense only. Regular seasons 2022&ndash;2025; data: nflverse play-by-play.</p>
+  </div>
+</div>
+
+<script>
+const NE = "#c60c30", GREY = "#b8bfc7";
+
+// Which variable is on the x-axis at each step, its title, and the correlation shown in the corner
+const STEPS = [
+  { label: "All teams, 2022–2025",          x: "pass_edge",   r: "r_pass_edge", neThrough: 0 },
+  { label: "Patriots 2023–2024",            x: "pass_edge",   r: "r_pass_edge", neThrough: 2024 },
+  { label: "Patriots 2025",                 x: "pass_edge",   r: "r_pass_edge", neThrough: 2025 },
+  { label: "Turnover advantage",            x: "to_adv",      r: "r_to_edge",   neThrough: 2025, flip: true },
+  { label: "Close games only (offense)",    x: "neutral",     r: "r_neutral",   neThrough: 2025 },
+  { label: "Passing edge, the full path",   x: "pass_edge",   r: "r_pass_edge", neThrough: 2025 }
+];
+
+// One chart for the whole story; the "step" signal decides what it shows (Lecture 24: keep one consistent chart)
+const X_EXPR = "xvar === 'to_adv' ? -datum.to_edge : (xvar === 'neutral' ? datum.off_epa_db_neutral : datum.pass_edge)";
+const X_TITLE = "xvar === 'to_adv' ? 'Turnover advantage per game (opponent − team)' : (xvar === 'neutral' ? 'Offensive EPA per dropback, close games' : 'Passing edge (EPA per dropback, team − opponent)')";
+
+const spec = {
+  $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+  width: "container", height: "container",
+  autosize: { type: "fit", contains: "padding" },
+  data: { url: "data/team_seasons.json" },
+  params: [
+    { name: "xvar", value: "pass_edge" },
+    { name: "neThrough", value: 0 },
+    { name: "caption", value: "" }
+  ],
+  transform: [
+    { calculate: X_EXPR, as: "x" },
+    { calculate: "datum.wins + '-' + datum.losses", as: "record" },
+    { calculate: "datum.team === 'NE' && toNumber(datum.season) >= 2023 && toNumber(datum.season) <= neThrough", as: "ne_on" },
+    { calculate: "datum.season + ': ' + datum.record", as: "ne_label" },
+    // 2023 and 2024 sit almost on top of each other (both 4-13), so their labels go on opposite sides
+    // (in the close-games step 2023 is at the far left edge, so its label goes right instead)
+    { calculate: "datum.season === '2024' || (xvar === 'neutral' && datum.season === '2023')", as: "label_right" }
+  ],
+  config: { view: { stroke: null }, axis: { labelFont: "system-ui", titleFont: "system-ui", titleFontWeight: 600, titleFontSize: 13 } },
+  encoding: {
+    x: { field: "x", type: "quantitative", scale: { zero: false, nice: true }, axis: { title: { expr: X_TITLE }, tickCount: 7 } },
+    y: { field: "win_pct", type: "quantitative", title: "Win percentage", scale: { domain: [0, 1] }, axis: { format: ".0%", values: [0, .25, .5, .75, 1] } }
+  },
+  layer: [
+    { // every team-season
+      mark: { type: "circle", size: 70, color: GREY, opacity: 0.7 },
+      encoding: {
+        tooltip: [
+          { field: "team", title: "Team" }, { field: "season", title: "Season" },
+          { field: "record", title: "Record" },
+          { field: "pass_edge", title: "Passing edge", format: "+.3f" },
+          { field: "to_edge", title: "Turnover margin/game", format: "+.2f" },
+          { field: "off_epa_db_neutral", title: "Close-game EPA/dropback", format: "+.3f" }
+        ]
+      }
+    },
+    { // league trend line
+      transform: [{ regression: "win_pct", on: "x" }],
+      mark: { type: "line", color: "#1a1d21", strokeWidth: 2, strokeDash: [6, 4], opacity: 0.7 }
+    },
+    { // the Patriots' path through the seasons
+      transform: [{ filter: "datum.ne_on" }],
+      mark: { type: "line", color: NE, strokeWidth: 2.5, point: false },
+      encoding: { order: { field: "season", type: "ordinal" } }
+    },
+    {
+      transform: [{ filter: "datum.ne_on" }],
+      mark: { type: "circle", size: 230, color: NE, stroke: "white", strokeWidth: 2, opacity: 1 },
+      encoding: { tooltip: [{ field: "team" }, { field: "season" }, { field: "record", title: "Record" }] }
+    },
+    {
+      transform: [{ filter: "datum.ne_on && datum.label_right" }],
+      mark: { type: "text", align: "left", dx: 12, dy: 14, fontSize: 13, fontWeight: 700, font: "system-ui", color: NE },
+      encoding: { text: { field: "ne_label" } }
+    },
+    {
+      transform: [{ filter: "datum.ne_on && !datum.label_right" }],
+      mark: { type: "text", align: "right", dx: -12, dy: -12, fontSize: 13, fontWeight: 700, font: "system-ui", color: NE },
+      encoding: { text: { field: "ne_label" } }
+    },
+    { // correlation readout, set from JavaScript
+      data: { values: [{}] },
+      mark: { type: "text", align: "left", baseline: "top", x: 8, y: 6, fontSize: 20, fontWeight: 700,
+              font: "system-ui", color: "#1a1d21", text: { expr: "caption" } },
+      encoding: { x: null, y: null }
+    }
+  ]
+};
+
+function fmtR(v, flip) {
+  const r = flip ? -v : v;
+  return "r = " + (r > 0 ? "+" : "") + r.toFixed(2).replace("-", "−");
+}
+function fmtSigned(v) { return (v > 0 ? "+" : "") + v.toFixed(2).replace("-", "−"); }
+
+async function init() {
+  const stats = await (await fetch("data/patriots_stats.json")).json();
+  document.querySelectorAll("[data-stat]").forEach(el => {
+    const v = stats[el.dataset.stat];
+    if (v === undefined) { el.textContent = "?"; console.warn("missing stat", el.dataset.stat); return; }
+    el.textContent = el.hasAttribute("data-r") ? fmtR(v) : el.hasAttribute("data-signed") ? fmtSigned(v) : String(v);
+  });
+
+  const { view } = await vegaEmbed("#chart", spec, { actions: false, renderer: "svg" });
+
+  function show(i) {
+    const s = STEPS[i];
+    view.signal("xvar", s.x).signal("neThrough", s.neThrough)
+        .signal("caption", fmtR(stats[s.r], s.flip)).runAsync();
+    document.getElementById("figlabel").textContent = s.label;
+  }
+
+  const steps = document.querySelectorAll(".step");
+  const scroller = scrollama();
+  scroller
+    .setup({ step: ".step", offset: window.matchMedia("(max-width: 860px)").matches ? 0.8 : 0.55 })
+    .onStepEnter(({ index }) => {   // fires scrolling down and up
+      steps.forEach((s, i) => s.classList.toggle("is-active", i === index));
+      show(index);
+    });
+  window.addEventListener("resize", () => { scroller.resize(); view.resize().runAsync(); });
+  show(0);
+  steps[0].classList.add("is-active");
+}
+init().catch(err => {
+  console.error(err);
+  document.getElementById("chart").textContent = "The chart failed to load: see the browser console.";
+});
+</script>
+</body>
+</html>

@@ -38,7 +38,15 @@ The cleaned CSV is already included, so steps 4 and 5 work without steps 2 and 3
 
 ## Website
 
-The site is a static page in `docs/` served by GitHub Pages (Settings → Pages → Deploy from a branch → `main`, folder `/docs`). To update it, re-run `Interactive Charts.ipynb`, then commit and push the changed files in `docs/charts/`. To preview locally, run `python -m http.server` inside `docs/` and open http://localhost:8000.
+The site is a set of static pages in `docs/`, served by GitHub Pages (Settings → Pages → Deploy from a branch → `main`, folder `/docs`):
+
+- `index.html`: main findings, with the four charts exported from `Interactive Charts.ipynb`
+- `dashboard.html`: linked dashboard. Season and team controls drive every chart; dragging a box on the scatter updates the win rate and margin histogram.
+- `story.html`: scrollytelling story on the 2025 Patriots, built with Scrollama
+
+To update the site after the data changes, re-run `Interactive Charts.ipynb` (charts on the main page) and `python scripts/build_site_data.py` (data for the dashboard and the story), then commit and push the changed files in `docs/`. The story's numbers are read from `docs/data/patriots_stats.json`, so they update automatically.
+
+To preview locally, run `python -m http.server` inside `docs/` and open http://localhost:8000. Opening the HTML files directly will not load the data.
 
 ## Data sources
 
@@ -62,15 +70,20 @@ what-wins-nfl-games/
 ├── scripts/
 │   ├── download_data.py          # data collection: downloads raw files to data/raw/
 │   ├── build_dataset.py          # cleaning: builds data/cleaned/ from data/raw/
-│   └── key_variable_analysis.py  # correlations, logistic models, game-script check
+│   ├── key_variable_analysis.py  # correlations, logistic models, game-script check
+│   └── build_site_data.py        # data files for the dashboard and story pages
 ├── results/                      # CSV tables written by key_variable_analysis.py
 ├── data/
 │   ├── raw/                      # original nflverse files (not in git; re-download)
 │   └── cleaned/
 │       └── team_games_2022_2025.csv
 └── docs/                         # GitHub Pages website
-    ├── index.html
-    └── charts/                   # Vega-Lite specs exported from the charts notebook
+    ├── index.html                # main findings
+    ├── dashboard.html            # linked dashboard
+    ├── story.html                # Patriots scrollytelling story
+    ├── style.css                 # styles for dashboard.html and story.html
+    ├── charts/                   # Vega-Lite specs exported from the charts notebook
+    └── data/                     # JSON written by scripts/build_site_data.py
 ```
 
 ## Cleaned dataset: `team_games_2022_2025.csv`
