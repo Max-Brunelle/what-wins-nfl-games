@@ -1,5 +1,5 @@
 variable,label,coef,std_err,ci_low,ci_high,p_value,odds_ratio
-const,Intercept (home field),0.8321,0.1267,0.5838,1.0804,0.0,2.2981
+const,"Intercept (home team, average differentials)",0.8321,0.1267,0.5838,1.0804,0.0,2.2981
 epa_dropback_diff,EPA per dropback,3.7749,0.3477,3.0935,4.4564,0.0,43.5952
 epa_rush_diff,EPA per rush,1.4306,0.1816,1.0746,1.7865,0.0,4.181
 turnovers_diff,Turnovers,-0.9686,0.1549,-1.2722,-0.665,0.0,0.3796

@@ -118,7 +118,10 @@ def full_model(df):
 
     Predictors are standardized, so each coefficient is the change in the
     log-odds of a home win per 1 SD of the differential, holding the other
-    seven fixed. The intercept is the home-field effect.
+    seven fixed. Because the predictors are also centered, the intercept is the
+    log-odds of a home win when every differential is at its average home-team
+    value. It is not the home-field advantage at equal play; for that, scale the
+    differentials without centering them (about +0.58, see notebooks/Analysis.ipynb).
     """
     header("3. Full model, 2022-2025 (one row per game, home team's view)")
     g = df[df["is_home"] == 1].dropna(subset=CORE).copy()
@@ -128,7 +131,7 @@ def full_model(df):
 
     out = pd.DataFrame({
         "variable": X.columns,
-        "label": ["Intercept (home field)"] + [LABELS[c] for c in CORE],
+        "label": ["Intercept (home team, average differentials)"] + [LABELS[c] for c in CORE],
         "coef": fit.params.values,
         "std_err": fit.bse.values,
         "ci_low": ci[0].values,
