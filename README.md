@@ -6,6 +6,8 @@ Team: Brett Beliech, Austin Clark, Dillon Causey, Max Brunelle, Nathan Burnette.
 
 **Project website:** https://max-brunelle.github.io/what-wins-nfl-games/
 
+**Video presentation:** https://youtu.be/jPitNaVaxaw
+
 ## How to run
 
 1. Install the requirements (Python 3.10+):
@@ -32,9 +34,12 @@ Team: Brett Beliech, Austin Clark, Dillon Causey, Max Brunelle, Nathan Burnette.
    python scripts/key_variable_analysis.py
    ```
 
-5. Open the notebooks in `notebooks/` (Jupyter or VS Code) and run all cells from top to bottom. The last cell of `Interactive Charts.ipynb` exports every chart to `docs/charts/`, which the website loads.
+5. Open the notebooks in `notebooks/` (Jupyter or VS Code) and run each one from top to bottom, in this order:
+   1. `01_cleaning.ipynb`: walks through how the raw files become the cleaned dataset, and checks that the result matches it exactly
+   2. `Analysis.ipynb`: interprets the model results
+   3. `Interactive Charts.ipynb`: the Altair charts; its last cell exports them to `docs/charts/`, which the website loads
 
-The cleaned CSV is already included, so steps 4 and 5 work without steps 2 and 3.
+The cleaned CSV is already included, so step 4 and the last two notebooks work without the raw data. `01_cleaning.ipynb` rebuilds the dataset from `data/raw/`, so run step 2 first.
 
 ## Website
 
@@ -65,7 +70,8 @@ what-wins-nfl-games/
 ├── README.md
 ├── requirements.txt
 ├── notebooks/
-│   ├── 01_cleaning.ipynb         # cleaning walkthrough (in progress)
+│   ├── 01_cleaning.ipynb         # cleaning walkthrough, checked against the cleaned CSV
+│   ├── Analysis.ipynb            # interpretation of the model results
 │   └── Interactive Charts.ipynb  # Altair charts; exports specs to docs/charts/
 ├── scripts/
 │   ├── download_data.py          # data collection: downloads raw files to data/raw/
